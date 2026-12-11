@@ -22,7 +22,7 @@
     "lint": "standard"
   },
   "dependencies": {
-    "bcp-47-match": "^2.0.3",
+    "bcp-47-match": "^3.0.0",
     "jsonld": "^9.0.0",
     "tinyduration": "^3.4.1"
   },
