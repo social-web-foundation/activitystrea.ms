@@ -98,13 +98,13 @@ The fluent builder interface remains supported as an alternative; see
 
 ## Builder interface
 
-The builder interface uses a fluent factory pattern for creating AS objects. There are
-factory methods for each of the main types of objects defined by the Activity
-Streams 2.0 vocabulary. Each takes an optional array of types that will be set
-on the object. If the `[types]` is unspecified, a default will be assigned
-depending on the object being created. Each of the factory methods returns a
-builder specific to the kind of object being generated. Once the object has
-been built, call the `get` method to return the generated object.
+The builder interface uses a fluent factory pattern for creating AS objects.
+There are factory methods for each of the main types of objects defined by
+the Activity Streams 2.0 vocabulary. Each takes an optional array of types that
+will be set on the object. If the `[types]` is unspecified, a default will be
+assigned depending on the object being created. Each of the factory methods
+returns a builder specific to the kind of object being generated. Once the
+object has been built, call the `get` method to return the generated object.
 
 * `as.object([types])`
 * `as.activity([types])`
@@ -214,8 +214,9 @@ const doc = await as.note()
   .prettyWrite()
 ```
 
-Note that the `export`, `write`, and `prettyWrite` methods are all async and return promises.
-This is largely because of the JSON-LD processing that's happening under the covers.
+Note that the `export`, `write`, and `prettyWrite` methods are all async and
+return promises. This is largely because of the JSON-LD processing that's
+happening under the covers.
 
 ## API
 
@@ -226,7 +227,8 @@ The base module. (CommonJS consumers on Node 22.12+ can use
 
 #### `<Promise<as.models.Object>> as.import(obj[, options])`
 
-Imports the specified JavaScript object `obj`, performing JSON-LD expansion as necessary. Returns a promise that resolves to the imported `as.models.Object`.
+Imports the specified JavaScript object `obj`, performing JSON-LD expansion as
+necessary. Returns a promise that resolves to the imported `as.models.Object`.
 
 ```javascript
 const obj = {
@@ -290,183 +292,228 @@ Returns a new `as.models.Link.Builder` instance.
 
 #### `<as.models.Activity.Builder> as.accept([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Accept` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Accept` activity.
 
 #### `<as.models.Activity.Builder> as.tentativeAccept([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#TentativeAccept` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#TentativeAccept` activity.
 
 #### `<as.models.Activity.Builder> as.add([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Add` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Add` activity.
 
 #### `<as.models.Activity.Builder> as.arrive([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Arrive` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Arrive` activity.
 
 #### `<as.models.Activity.Builder> as.create([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Create` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Create` activity.
 
 #### `<as.models.Activity.Builder> as.delete([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Delete` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Delete` activity.
 
 #### `<as.models.Activity.Builder> as.follow([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Follow` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Follow` activity.
 
 #### `<as.models.Activity.Builder> as.ignore([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Ignore` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Ignore` activity.
 
 #### `<as.models.Activity.Builder> as.join([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Join` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Join` activity.
 
 #### `<as.models.Activity.Builder> as.leave([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Leave` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Leave` activity.
 
 #### `<as.models.Activity.Builder> as.like([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Like` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Like` activity.
 
 #### `<as.models.Activity.Builder> as.offer([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Offer` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Offer` activity.
 
 #### `<as.models.Activity.Builder> as.invite([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Invite` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Invite` activity.
 
 #### `<as.models.Activity.Builder> as.reject([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Reject` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Reject` activity.
 
 #### `<as.models.Activity.Builder> as.tentativeReject([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#TentativeReject` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#TentativeReject` activity.
 
 #### `<as.models.Activity.Builder> as.remove([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Remove` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Remove` activity.
 
 #### `<as.models.Activity.Builder> as.undo([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Undo` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Undo` activity.
 
 #### `<as.models.Activity.Builder> as.update([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Update` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Update` activity.
 
 #### `<as.models.Activity.Builder> as.view([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#View` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#View` activity.
 
 #### `<as.models.Activity.Builder> as.listen([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Listen` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Listen` activity.
 
 #### `<as.models.Activity.Builder> as.read([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Read` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Read` activity.
 
 #### `<as.models.Activity.Builder> as.move([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Move` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Move` activity.
 
 #### `<as.models.Activity.Builder> as.travel([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Travel` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Travel` activity.
 
 #### `<as.models.Activity.Builder> as.announce([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Announce` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Announce` activity.
 
 #### `<as.models.Activity.Builder> as.block([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Block` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Block` activity.
 
 #### `<as.models.Activity.Builder> as.flag([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Flag` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Flag` activity.
 
 #### `<as.models.Activity.Builder> as.dislike([types])`
 
-Returns a new `as.models.Activity.Builder` instance generating an `http://www.w3.org/ns/activity#Dislike` activity.
+Returns a new `as.models.Activity.Builder` instance generating an
+`http://www.w3.org/ns/activity#Dislike` activity.
 
 #### `<as.models.Object.Builder> as.application([types])`
 
-Returns a new `as.models.Object.Builder` instance generating an `http://www.w3.org/ns/activity#Application` object.
+Returns a new `as.models.Object.Builder` instance generating an
+`http://www.w3.org/ns/activity#Application` object.
 
 #### `<as.models.Object.Builder> as.group([types])`
 
-Returns a new `as.models.Object.Builder` instance generating an `http://www.w3.org/ns/activity#Group` object.
+Returns a new `as.models.Object.Builder` instance generating an
+`http://www.w3.org/ns/activity#Group` object.
 
 #### `<as.models.Object.Builder> as.person([types])`
 
-Returns a new `as.models.Object.Builder` instance generating an `http://www.w3.org/ns/activity#Person` object.
+Returns a new `as.models.Object.Builder` instance generating an
+`http://www.w3.org/ns/activity#Person` object.
 
 #### `<as.models.Object.Builder> as.service([types])`
 
-Returns a new `as.models.Object.Builder` instance generating an `http://www.w3.org/ns/activity#Service` object.
+Returns a new `as.models.Object.Builder` instance generating an
+`http://www.w3.org/ns/activity#Service` object.
 
 #### `<as.models.Object.Builder> as.organization([types])`
 
-Returns a new `as.models.Object.Builder` instance generating an `http://www.w3.org/ns/activity#Organization` object.
+Returns a new `as.models.Object.Builder` instance generating an
+`http://www.w3.org/ns/activity#Organization` object.
 
 #### `<as.models.Object.Builder> as.article([types])`
 
-Returns a new `as.models.Object.Builder` instance generating an `http://www.w3.org/ns/activity#Article` object.
+Returns a new `as.models.Object.Builder` instance generating an
+`http://www.w3.org/ns/activity#Article` object.
 
 #### `<as.models.Object.Builder> as.document([types])`
 
-Returns a new `as.models.Object.Builder` instance generating an `http://www.w3.org/ns/activity#Document` object.
+Returns a new `as.models.Object.Builder` instance generating an
+`http://www.w3.org/ns/activity#Document` object.
 
 #### `<as.models.Object.Builder> as.audio([types])`
 
-Returns a new `as.models.Object.Builder` instance generating an `http://www.w3.org/ns/activity#Audio` object.
+Returns a new `as.models.Object.Builder` instance generating an
+`http://www.w3.org/ns/activity#Audio` object.
 
 #### `<as.models.Object.Builder> as.image([types])`
 
-Returns a new `as.models.Object.Builder` instance generating an `http://www.w3.org/ns/activity#Image` object.
+Returns a new `as.models.Object.Builder` instance generating an
+`http://www.w3.org/ns/activity#Image` object.
 
 #### `<as.models.Object.Builder> as.video([types])`
 
-Returns a new `as.models.Object.Builder` instance generating an `http://www.w3.org/ns/activity#Video` object.
+Returns a new `as.models.Object.Builder` instance generating an
+`http://www.w3.org/ns/activity#Video` object.
 
 #### `<as.models.Object.Builder> as.note([types])`
 
-Returns a new `as.models.Object.Builder` instance generating an `http://www.w3.org/ns/activity#Note` object.
+Returns a new `as.models.Object.Builder` instance generating an
+`http://www.w3.org/ns/activity#Note` object.
 
 #### `<as.models.Object.Builder> as.page([types])`
 
-Returns a new `as.models.Object.Builder` instance generating an `http://www.w3.org/ns/activity#Page` object.
+Returns a new `as.models.Object.Builder` instance generating an
+`http://www.w3.org/ns/activity#Page` object.
 
 #### `<as.models.Question.Builder> as.question([types])`
 
-Returns a new `as.models.Question.Builder` instance generating an `http://www.w3.org/ns/activity#Question` object.
+Returns a new `as.models.Question.Builder` instance generating an
+`http://www.w3.org/ns/activity#Question` object.
 
 #### `<as.models.Object.Builder> as.event([types])`
 
-Returns a new `as.models.Object.Builder` instance generating an `http://www.w3.org/ns/activity#Event` object.
+Returns a new `as.models.Object.Builder` instance generating an
+`http://www.w3.org/ns/activity#Event` object.
 
 #### `<as.models.Relationship.Builder> as.relationship([types])`
 
-Returns a new `as.models.Relationship.Builder` instance generating an `http://www.w3.org/ns/activity#Relationship` object.
+Returns a new `as.models.Relationship.Builder` instance generating an
+`http://www.w3.org/ns/activity#Relationship` object.
 
 #### `<as.models.Profile.Builder> as.profile([types])`
 
-Returns a new `as.models.Profile.Builder` instance generating an `http://www.w3.org/ns/activity#Profile` object.
+Returns a new `as.models.Profile.Builder` instance generating an
+`http://www.w3.org/ns/activity#Profile` object.
 
 #### `<as.models.Place.Builder> as.place([types])`
 
-Returns a new `as.models.Place.Builder` instance generating an `http://www.w3.org/ns/activity#Place` object.
+Returns a new `as.models.Place.Builder` instance generating an
+`http://www.w3.org/ns/activity#Place` object.
 
 #### `<as.models.Link.Builder> as.mention([types])`
 
-Returns a new `as.models.Link.Builder` instance generating an `http://www.w3.org/ns/activity#Mention` link.
+Returns a new `as.models.Link.Builder` instance generating an
+`http://www.w3.org/ns/activity#Mention` link.
 
 #### `<as.models.Tombstone.Builder> as.tombstone([types])`
 
@@ -475,7 +522,8 @@ Returns a new `as.models.Tombstone.Builder` instance generating an
 
 ### `as.models.Base(expanded, builder)`
 
-`as.models.Base` is the base class for all objects. It is not intended to be used directly by developers.
+`as.models.Base` is the base class for all objects. It is not intended to be
+used directly by developers.
 
 * `expanded` - The underlying JSON-LD expanded JavaScript object
 * `builder` - A `as.model.Base.Builder` subclass
@@ -486,7 +534,10 @@ Returns the value of the JSON-LD `@id` property or `underfined`.
 
 #### Property: `<string||string[]> as.models.Base.prototype.type`
 
-Returns the value of the JSON-LD `@type` property. If `@type` has only a single value, then a single JavaScript string will be returned. If the `@type` has multiple values, a JavaScript Array will be returned. If the `@type` is not specified, `undefined` will be returned.
+Returns the value of the JSON-LD `@type` property. If `@type` has only a single
+value, then a single JavaScript string will be returned. If the `@type` has
+multiple values, a JavaScript Array will be returned. If the `@type` is not
+specified, `undefined` will be returned.
 
 #### Method: `<boolean> as.models.Base.prototype.has(key)`
 
@@ -494,11 +545,17 @@ Returns true if the object has a value for the specified `key`
 
 #### Method: `<any> as.models.Base.prototype.get(key)`
 
-Returns the value for the specified `key`. The return value will vary based on the property being requested. The return value can be a JavaScript primitive, a `as.models.Base` instance, or an Iterable  of JavaScript primitives or `as.models.Base` instances. Will returned `undefined` if the no value is specified for the given `key`
+Returns the value for the specified `key`. The return value will vary based on
+the property being requested. The return value can be a JavaScript primitive, a
+`as.models.Base` instance, or an Iterable  of JavaScript primitives or
+`as.models.Base` instances. Will returned `undefined` if the no value is
+specified for the given `key`
 
 #### Method: `<Promise> as.models.Base.prototype.export([options])`
 
-Exports the object by performing a JSON-LD compaction. If export fails, the promise will reject with the error. If the export succeeds, the promise will resolve with the exported JavaScript object.
+Exports the object by performing a JSON-LD compaction. If export fails, the
+promise will reject with the error. If the export succeeds, the promise will
+resolve with the exported JavaScript object.
 
 ```javascript
 const obj = await as.import({ type: 'Object', name: 'Sample Person' })
@@ -509,7 +566,9 @@ console.log(exp.type)
 
 #### Method: `<Promise> as.models.Base.prototype.write([options])`
 
-Write the object out to a JSON-LD string. If writing fails, the promise will reject with the error. If the write succeeds, the promise will resolve with the JSON-LD string.
+Write the object out to a JSON-LD string. If writing fails, the promise will
+reject with the error. If the write succeeds, the promise will resolve with the
+JSON-LD string.
 
 ```javascript
 const obj = await as.import({ type: 'Object', name: 'Sample Person' })
@@ -519,7 +578,9 @@ console.log(string)
 
 #### Method: `<Promise> as.models.Base.prototype.prettyWrite([options])`
 
-Write the object out to an indented JSON-LD string. If writing fails, the promise will reject with the error. If the write succeeds, the promise will resolve with the JSON-LD string.
+Write the object out to an indented JSON-LD string. If writing fails, the
+promise will reject with the error. If the write succeeds, the promise will
+resolve with the JSON-LD string.
 
 ```javascript
 const obj = await as.import({ type: 'Object', name: 'Sample Person' })
@@ -536,7 +597,9 @@ read from yet.
 
 #### Method: `<function> as.models.Base.prototype.template()`
 
-Returns a function that can be used to create new `as.models.Base.Builder` instances using this object as a template. The new Builder will be pre-filled with the properties already specified on this object.
+Returns a function that can be used to create new `as.models.Base.Builder`
+instances using this object as a template. The new Builder will be pre-filled
+with the properties already specified on this object.
 
 ```javascript
 const templ = as.like().actor('http://example.org/sally').get().template()
@@ -546,12 +609,14 @@ const like2 = await templ().object('http://example.org/2').prettyWrite()
 
 ### Class: `as.models.Base.Builder(types, base)`
 
-The base Builder interface. This is not intended to be used directly by developers. Most of the methods on the Builder instances return a reference
+The base Builder interface. This is not intended to be used directly by
+developers. Most of the methods on the Builder instances return a reference
 back to the Builder itself allowing methods to be chained.
 
 #### Method: `<Builder> as.models.Base.Builder.prototype.id(val)`
 
-Set the value of the `@id` property. Calling this repeatedly will overwrite the previous value.
+Set the value of the `@id` property. Calling this repeatedly will overwrite the
+previous value.
 
 #### Method: `<Builder> as .models.Base.Builder.prototype.set(key, val[, options])`
 
@@ -572,103 +637,142 @@ The base class for all Activity Streams 2.0 Object instances. Inherits from `as.
 
 #### Property: `as.models.Object.prototype.attachment`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#attachment` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#attachment`
+property. Will be either `undefined` or an Iterable  of `as.model.Base`
+instances.
 
 #### Property: `as.models.Object.prototype.attributedTo'
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#attributedTo` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#attributedTo`
+property. Will be either `undefined` or an Iterable  of `as.model.Base`
+instances.
 
 #### Property: `as.models.Object.prototype.content`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#content` property. Will be either `undefined` or a `as.models.LanguageValue`.
+Returns the value of the `https://www.w3.org/ns/activitystreams#content`
+property. Will be either `undefined` or a `as.models.LanguageValue`.
 
 #### Property: `as.models.Object.prototype.context`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#context` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#context`
+property. Will be either `undefined` or an Iterable  of `as.model.Base`
+instances.
 
 #### Property: `as.models.Object.prototype.name`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#name` property. Will be either `undefined` or a `as.models.LanguageValue`.
+Returns the value of the `https://www.w3.org/ns/activitystreams#name` property.
+Will be either `undefined` or a `as.models.LanguageValue`.
 
 #### Property: `as.models.Object.prototype.summary`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#summary` property. Will be either `undefined` or a `as.models.LanguageValue`.
+Returns the value of the `https://www.w3.org/ns/activitystreams#summary`
+property. Will be either `undefined` or a `as.models.LanguageValue`.
 
 #### Property: `as.models.Object.prototype.endTime`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#endTime` property. Will be either `undefined` or a JavaScript Date object.
+Returns the value of the `https://www.w3.org/ns/activitystreams#endTime`
+property. Will be either `undefined` or a JavaScript Date object.
 
 #### Property: `as.models.Object.prototype.published`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#published` property. Will be either `undefined` or a JavaScript Date object.
+Returns the value of the `https://www.w3.org/ns/activitystreams#published`
+property. Will be either `undefined` or a JavaScript Date object.
 
 #### Property: `as.models.Object.prototype.startTime`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#startTime` property. Will be either `undefined` or a JavaScript Date object.
+Returns the value of the `https://www.w3.org/ns/activitystreams#startTime`
+property. Will be either `undefined` or a JavaScript Date object.
 
 #### Property: `as.models.Object.prototype.updated`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#updated` property. Will be either `undefined` or a JavaScript Date object.
+Returns the value of the `https://www.w3.org/ns/activitystreams#updated`
+property. Will be either `undefined` or a JavaScript Date object.
 
 #### Property: `as.models.Object.prototype.generator`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#generator` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#generator`
+property. Will be either `undefined` or an Iterable  of `as.model.Base`
+instances.
 
 #### Property: `as.models.Object.prototype.icon`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#icon` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#icon` property.
+Will be either `undefined` or an Iterable  of `as.model.Base` instances.
 
 #### Property: `as.models.Object.prototype.image`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#image` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#image` property.
+Will be either `undefined` or an Iterable  of `as.model.Base` instances.
 
 #### Property: `as.models.Object.prototype.inReplyTo`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#inReplyTo` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#inReplyTo`
+property. Will be either `undefined` or an Iterable  of `as.model.Base`
+instances.
 
 #### Property: `as.models.Object.prototype.location`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#location` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#location`
+property. Will be either `undefined` or an Iterable  of `as.model.Base`
+instances.
 
 #### Property: `as.models.Object.prototype.preview`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#preview` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#preview`
+property. Will be either `undefined` or an Iterable  of `as.model.Base`
+instances.
 
 #### Property: `as.models.Object.prototype.replies`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#replies` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#replies`
+property. Will be either `undefined` or an Iterable  of `as.model.Base`
+instances.
 
 #### Property: `as.models.Object.prototype.audience`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#audience` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#audience`
+property. Will be either `undefined` or an Iterable  of `as.model.Base`
+instances.
 
 #### Property: `as.models.Object.prototype.tag`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#tag` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#tag` property.
+Will be either `undefined` or an Iterable  of `as.model.Base` instances.
 
 #### Property: `as.models.Object.prototype.url`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#url` property. Will be either `undefined` or an Iterable  of `as.model.Link` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#url` property.
+Will be either `undefined` or an Iterable  of `as.model.Link` instances.
 
 #### Property: `as.models.Object.prototype.to`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#to` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#to` property.
+Will be either `undefined` or an Iterable  of `as.model.Base` instances.
 
 #### Property: `as.models.Object.prototype.bto`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#bto` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#bto` property.
+Will be either `undefined` or an Iterable  of `as.model.Base` instances.
 
 #### Property: `as.models.Object.prototype.cc`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#cc` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#cc` property.
+Will be either `undefined` or an Iterable  of `as.model.Base` instances.
 
 #### Property: `as.models.Object.prototype.bcc`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#bcc` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#bcc` property.
+Will be either `undefined` or an Iterable  of `as.model.Base` instances.
 
 #### Property: `as.models.Object.prototype.duration`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#duration` property. Will be either `undefined` or a frozen plain object with the same numeric properties as a `Temporal.Duration`: `years`, `months`, `weeks`, `days`, `hours`, `minutes`, `seconds`, `milliseconds`, `microseconds`, and `nanoseconds`. All properties are always present, with `0` for unspecified units. Negative durations have negative values. Malformed duration strings yield `undefined`.
+Returns the value of the `https://www.w3.org/ns/activitystreams#duration`
+property. Will be either `undefined` or a frozen plain object with the same
+numeric properties as a `Temporal.Duration`: `years`, `months`, `weeks`, `days`,
+`hours`, `minutes`, `seconds`, `milliseconds`, `microseconds`, and
+`nanoseconds`. All properties are always present, with `0` for unspecified
+units. Negative durations have negative values. Malformed duration strings yield
+`undefined`.
 
 ```javascript
 const doc = await as.import({ type: 'Video', duration: 'PT1H30M' })
@@ -690,7 +794,8 @@ Adds a value to the `https://www.w3.org/ns/activitystreams#attributedTo` propert
 
 #### Method: `<Builder> as.models.Object.Builder.prototype.content(val)`
 
-Sets an optional language-tagged value for the `https://www.w3.org/ns/activitystreams#content` property. To set
+Sets an optional language-tagged value for the
+`https://www.w3.org/ns/activitystreams#content` property. To set
 language-tagged values, use the `as.langmap` method to create a
 LanguageValue.Builder.
 
@@ -716,7 +821,8 @@ Adds a value to the `https://www.w3.org/ns/activitystreams#context` property.
 
 #### Method: `<Builder> as.models.Object.Builder.prototype.name(val)`
 
-Sets an optional language-tagged value for the `https://www.w3.org/ns/activitystreams#name` property.
+Sets an optional language-tagged value for the
+`https://www.w3.org/ns/activitystreams#name` property.
 
 ```javascript
 as.object()
@@ -736,7 +842,8 @@ as.object()
 
 #### Method: `<Builder> as.models.Object.Builder.prototype.summary(val)`
 
-Sets an optional language-tagged value for the `https://www.w3.org/ns/activitystreams#summary` property.
+Sets an optional language-tagged value for the
+`https://www.w3.org/ns/activitystreams#summary` property.
 
 ```javascript
 as.object()
@@ -761,7 +868,8 @@ The value *must* be a JavaScript Date object.
 
 #### Method: `<Builder> as.models.Object.Builder.prototype.endTimeNow()`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#endTime` property to the current date and time.
+Sets the value of the `https://www.w3.org/ns/activitystreams#endTime` property
+to the current date and time.
 
 #### Method: `<Builder> as.models.Object.Builder.prototype.published(val)`
 
@@ -770,7 +878,8 @@ The value *must* be a JavaScript Date object.
 
 #### Method: `<Builder> as.models.Object.Builder.prototype.publishedNow()`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#published` property to the current date and time.
+Sets the value of the `https://www.w3.org/ns/activitystreams#published` property
+to the current date and time.
 
 #### Method: `<Builder> as.models.Object.Builder.prototype.startTime(val)`
 
@@ -779,7 +888,8 @@ The value *must* be a JavaScript Date object.
 
 #### Method: `<Builder> as.models.Object.Builder.prototype.startTimeNow()`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#startTime` property to the current date and time.
+Sets the value of the `https://www.w3.org/ns/activitystreams#startTime` property
+to the current date and time.
 
 #### Method: `<Builder> as.models.Object.Builder.prototype.updated(val)`
 
@@ -788,7 +898,8 @@ The value *must* be a JavaScript Date object.
 
 #### Method: `<Builder> as.models.Object.Builder.prototype.updatedNow()`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#updated` property to the current date and time.
+Sets the value of the `https://www.w3.org/ns/activitystreams#updated` property
+to the current date and time.
 
 #### Method: `<Builder> as.models.Object.Builder.prototype.generator(val)`
 
@@ -858,27 +969,38 @@ Base class for all Activity Streams 2.0 Activity instances. Inherits from `as.mo
 
 #### Property: `as.models.Activity.prototype.actor`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#actor` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#actor` property.
+Will be either `undefined` or an Iterable  of `as.model.Base` instances.
 
 #### Property: `as.models.Activity.prototype.object`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#object` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#object`
+property. Will be either `undefined` or an Iterable  of `as.model.Base`
+instances.
 
 #### Property: `as.models.Activity.prototype.target`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#target` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#target`
+property. Will be either `undefined` or an Iterable  of `as.model.Base`
+instances.
 
 #### Property: `as.models.Activity.prototype.result`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#result` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#result`
+property. Will be either `undefined` or an Iterable  of `as.model.Base`
+instances.
 
 #### Property: `as.models.Activity.prototype.origin`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#origin` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#origin`
+property. Will be either `undefined` or an Iterable  of `as.model.Base`
+instances.
 
 #### Property: `as.models.Activity.prototype.instrument`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#instrument` property. Will be either `undefined` or an Iterable  of `as.model.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#instrument`
+property. Will be either `undefined` or an Iterable  of `as.model.Base`
+instances.
 
 ### Class: `as.models.Activity.Builder > as.models.Object.Builder`
 
@@ -914,23 +1036,29 @@ The base class for all Activity Streams 2.0 Collection objects. Inherits from `a
 
 #### Property: `as.models.Collection.prototype.totalItems`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#totalItems` property. The value will either be `undefined` or a numeric integer greater than or equal to zero.
+Returns the value of the `https://www.w3.org/ns/activitystreams#totalItems`
+property. The value will either be `undefined` or a numeric integer greater than
+or equal to zero.
 
 #### Property: `as.models.Collection.prototype.current`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#current` property. The value will either be `undefined` or a `as.models.Base` instance.
+Returns the value of the `https://www.w3.org/ns/activitystreams#current`
+property. The value will either be `undefined` or a `as.models.Base` instance.
 
 #### Property: `as.models.Collection.prototype.last`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#last` property. The value will either be `undefined` or a `as.models.Base` instance.
+Returns the value of the `https://www.w3.org/ns/activitystreams#last` property.
+The value will either be `undefined` or a `as.models.Base` instance.
 
 #### Property: `as.models.Collection.prototype.first`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#first` property. The value will either be `undefined` or a `as.models.Base` instance.
+Returns the value of the `https://www.w3.org/ns/activitystreams#first` property.
+The value will either be `undefined` or a `as.models.Base` instance.
 
 #### Property: `as.models.Collection.prototype.items`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#items` property as an Iterable of `as.models.Base` instances.
+Returns the value of the `https://www.w3.org/ns/activitystreams#items` property
+as an Iterable of `as.models.Base` instances.
 
 ### Class: `as.models.Collection.Builder> as.models.Object.Builder`
 
@@ -938,19 +1066,23 @@ The base class for all `as.models.Collection` builders. Inherits from `as.models
 
 #### Method: `<Builder> as.models.Collection.Builder.prototype.totalItems(val)`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#totalItems` property. The value must be a numeric integer greater than or equal to 0.
+Sets the value of the `https://www.w3.org/ns/activitystreams#totalItems`
+property. The value must be a numeric integer greater than or equal to 0.
 
 #### Method: `<Builder> as.models.Collection.Builder.current(val)`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#current` property. The value must either be a URL string or a `as.models.Link` instance.
+Sets the value of the `https://www.w3.org/ns/activitystreams#current` property.
+The value must either be a URL string or a `as.models.Link` instance.
 
 #### Method: `<Builder> as.models.Collection.Builder.last(val)`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#last` property. The value must either be a URL string or a `as.models.Link` instance.
+Sets the value of the `https://www.w3.org/ns/activitystreams#last` property. The
+value must either be a URL string or a `as.models.Link` instance.
 
 #### Method: `<Builder> as.models.Collection.Builder.first(val)`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#first` property. The value must either be a URL string or a `as.models.Link` instance.
+Sets the value of the `https://www.w3.org/ns/activitystreams#first` property.
+The value must either be a URL string or a `as.models.Link` instance.
 
 #### Method: `<Builder> as.models.Collection.Builder.items(val)`
 
@@ -958,7 +1090,8 @@ Adds a value to the `https://www.w3.org/ns/activitystreams#items` property.
 
 ### Class: `as.models.OrderedCollection > as.models.Collection`
 
-The base class for all Activity Streams 2.0 OrderedCollection objects. Inherits from `as.models.Collection`
+The base class for all Activity Streams 2.0 OrderedCollection objects. Inherits
+from `as.models.Collection`
 
 ### Class: `as.models.OrderedCollection.Builder > as.models.Collection.Builder`
 
@@ -970,11 +1103,13 @@ The base class for all `as.models.CollectionPage` instances. Inherits from `as.m
 
 #### Property: `as.models.CollectionPage.prototype.next`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#next` property. The value will either be `undefined` or a `as.models.Base` instance.
+Returns the value of the `https://www.w3.org/ns/activitystreams#next` property.
+The value will either be `undefined` or a `as.models.Base` instance.
 
 #### Property: `as.models.CollectionPage.prototype.prev`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#prev` property. The value will either be `undefined` or a `as.models.Base` instance.
+Returns the value of the `https://www.w3.org/ns/activitystreams#prev` property.
+The value will either be `undefined` or a `as.models.Base` instance.
 
 ### Class: `as.models.CollectionPage.Builder > as.models.Collection.Builder`
 
@@ -982,27 +1117,36 @@ The base class for all `as.models.CollectionPage` builders. Inherits from `as.mo
 
 #### Method: `<Builder> as.models.CollectionPage.Builder.next(val)`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#next` property. The value must either be a URL string or a `as.models.Link` instance.
+Sets the value of the `https://www.w3.org/ns/activitystreams#next` property. The
+value must either be a URL string or a `as.models.Link` instance.
 
 #### Method: `<Builder> as.models.CollectionPage.Builder.prev(val)`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#prev` property. The value must either be a URL string or a `as.models.Link` instance.
+Sets the value of the `https://www.w3.org/ns/activitystreams#prev` property. The
+value must either be a URL string or a `as.models.Link` instance.
 
 ### Class: `as.models.OrderedCollectionPage > as.models.CollectionPage, as.models.OrderedCollection`
 
-The base class for all `as.models.OrderedCollectionPage` instances. Inherits from both `as.models.CollectionPage` and `as.models.OrderedCollection`
+The base class for all `as.models.OrderedCollectionPage` instances. Inherits
+from both `as.models.CollectionPage` and `as.models.OrderedCollection`
 
 #### Property: `as.models.OrderedCollectionPage.prototype.startIndex`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#startIndex` property. The value will either be `undefined` or a numeric integer greater than or equal to zero.
+Returns the value of the `https://www.w3.org/ns/activitystreams#startIndex`
+property. The value will either be `undefined` or a numeric integer greater than
+or equal to zero.
 
+<!-- markdownlint-disable-next-line MD013 -- Keep the API signature intact. -->
 ### Class: `as.models.OrderedCollectionPage.Builder > as.models.CollectionPage.Builder, as.models.OrderedCollection.Builder`
 
-The base class for all `as.models.OrderedCollectionPage` builders. Inherits from both `as.models.CollectionPage.Builder` and `as.models.OrderedCollection.Builder`.
+The base class for all `as.models.OrderedCollectionPage` builders. Inherits from
+both `as.models.CollectionPage.Builder` and
+`as.models.OrderedCollection.Builder`.
 
 #### Method: `as.models.OrderedCollectionPage.Builder.prototype.startIndex(val)`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#startIndex` property. The value must be a numeric integer greater than or equal to zero.
+Sets the value of the `https://www.w3.org/ns/activitystreams#startIndex`
+property. The value must be a numeric integer greater than or equal to zero.
 
 ### Class: `as.models.Link > as.models.Base`
 
@@ -1010,31 +1154,40 @@ The base class for all Activity Streams 2.0 Links. Inherits from `as.models.Base
 
 #### Property: `as.models.Link.prototype.href`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#href` property. The value will either be `undefined` or a URL string.
+Returns the value of the `https://www.w3.org/ns/activitystreams#href` property.
+The value will either be `undefined` or a URL string.
 
 #### Property: `as.models.Link.prototype.rel`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#rel` property. The value will either be `undefined` or an Iterable  of strings.
+Returns the value of the `https://www.w3.org/ns/activitystreams#rel` property.
+The value will either be `undefined` or an Iterable  of strings.
 
 #### Property: `as.models.Link.prototype.mediaType`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#mediaType` property. The value will either be `undefined` or a MIME Media Type.
+Returns the value of the `https://www.w3.org/ns/activitystreams#mediaType`
+property. The value will either be `undefined` or a MIME Media Type.
 
 #### Property: `as.models.Link.prototype.name`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#name` property as a `LanguageValue`.
+Returns the value of the `https://www.w3.org/ns/activitystreams#name` property
+as a `LanguageValue`.
 
 #### Property: `as.models.Link.prototype.hreflang`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#hreflang` property. The value will either be `undefined` or a BCP 47 Language Tag.
+Returns the value of the `https://www.w3.org/ns/activitystreams#hreflang`
+property. The value will either be `undefined` or a BCP 47 Language Tag.
 
 #### Property: `as.models.Link.prototype.height`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#height` property.The value will either be `undefined` or a numeric integer greater than or equal to zero.
+Returns the value of the `https://www.w3.org/ns/activitystreams#height`
+property.The value will either be `undefined` or a numeric integer greater than
+or equal to zero.
 
 #### Property: `as.models.Link.prototype.width`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#width` property.The value will either be `undefined` or a numeric integer greater than or equal to zero.
+Returns the value of the `https://www.w3.org/ns/activitystreams#width`
+property.The value will either be `undefined` or a numeric integer greater than
+or equal to zero.
 
 ### Class: `as.models.Link.Builder > as.models.Base.Builder`
 
@@ -1042,7 +1195,8 @@ The base class for all `as.models.Link` builders. Inherits from `as.models.Base.
 
 #### Method: `<Builder> as.models.Link.Builder.prototype.href(val)`
 
-Specifies the value of the `https://www.w3.org/ns/activitystreams#href` property. The value must be a URL string.
+Specifies the value of the `https://www.w3.org/ns/activitystreams#href`
+property. The value must be a URL string.
 
 #### Method: `<Builder> as.models.Link.Builder.prototype.rel(val)`
 
@@ -1050,7 +1204,8 @@ Adds a value to the `https://www.w3.org/ns/activitystreams#rel` property;
 
 #### Method: `<Builder> as.models.Link.Builder.prototype.mediaType(val)`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#mediaType` property. The value must be a valid MIME type.
+Sets the value of the `https://www.w3.org/ns/activitystreams#mediaType`
+property. The value must be a valid MIME type.
 
 #### Method: `<Builder> as.models.Link.Builder.prototype.name(val)`
 
@@ -1093,28 +1248,38 @@ The base class for all Activity Streams 2.0 Place objects. Inherits from `as.mod
 
 #### Property: `as.models.Place.prototype.accuracy`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#accuracy` property. The value will either be `undefined` or a numeric integer in the range 0 <= n <= 100.
+Returns the value of the `https://www.w3.org/ns/activitystreams#accuracy`
+property. The value will either be `undefined` or a numeric integer in the range
+0 <= n <= 100.
 
 #### Property: `as.models.Place.prototype.altitude`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#altitude` property. The value will be either `undefined` or a numeric float.
+Returns the value of the `https://www.w3.org/ns/activitystreams#altitude`
+property. The value will be either `undefined` or a numeric float.
 
 #### Property: `as.models.Place.prototype.latitude`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#latitude` property. The value will be either `undefined` or a numeric float in the range -90.0 <= n <= 90.0.
+Returns the value of the `https://www.w3.org/ns/activitystreams#latitude`
+property. The value will be either `undefined` or a numeric float in the range
+-90.0 <= n <= 90.0.
 
 #### Property: `as.models.Place.prototype.longitude`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#longitude` property. The value will be either `undefined` or a numeric float in the range -180.0 <= n <= 180.0.
+Returns the value of the `https://www.w3.org/ns/activitystreams#longitude`
+property. The value will be either `undefined` or a numeric float in the range
+-180.0 <= n <= 180.0.
 
 #### Property: `as.models.Place.prototype.radius`
 
 Returns the value of the `https://www.w3.org/ns/activitystreams#radius` property.
-The value will be either `undefined` or a numeric float greater than or equal to zero.
+The value will be either `undefined` or a numeric float greater than or equal to
+zero.
 
 #### Property: `as.models.Place.prototype.units`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#units` property. The value will be one of: `cm`, `feet`, `inches`, `km`, `m`, `miles`, or any absolute URI.
+Returns the value of the `https://www.w3.org/ns/activitystreams#units` property.
+The value will be one of: `cm`, `feet`, `inches`, `km`, `m`, `miles`, or any
+absolute URI.
 
 ### Class: `as.models.Place.Builder > as.models.Object.Builder`
 
@@ -1127,24 +1292,29 @@ The value is a numeric integer in the range 0 <= n <= 100
 
 #### Method: `as.models.Place.Builder.prototype.altitude(val)`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#altitude` property. The value is a numeric float.
+Sets the value of the `https://www.w3.org/ns/activitystreams#altitude` property.
+The value is a numeric float.
 
 #### Method: `as.models.Place.Builder.prototype.latitude(val)`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#latitude` property. The value is a numeric float in the range -90.0 <= n <= 90.0.
+Sets the value of the `https://www.w3.org/ns/activitystreams#latitude` property.
+The value is a numeric float in the range -90.0 <= n <= 90.0.
 
 #### Method: `as.models.Place.Builder.prototype.longitude(val)`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#longitude` property. The value is a numeric float in the range -180.0 <= n <= 180.0.
+Sets the value of the `https://www.w3.org/ns/activitystreams#longitude`
+property. The value is a numeric float in the range -180.0 <= n <= 180.0.
 
 #### Method: `as.models.Place.Builder.prototype.radius(val)`
 
-Sets the value of the `https://www.w3.org/ns/activitystreams#radius` property. The value is a numeric float greater or equal to `0.0`.
+Sets the value of the `https://www.w3.org/ns/activitystreams#radius` property.
+The value is a numeric float greater or equal to `0.0`.
 
 #### Method: `as.models.Place.Builder.prototype.units(val)`
 
 Sets the value of the `https://www.w3.org/ns/activitystreams#units` property.
-The value must be one of: `cm`, `feet`, `inches`, `km`, `m`, `miles`, or any absolute URI.
+The value must be one of: `cm`, `feet`, `inches`, `km`, `m`, `miles`, or any
+absolute URI.
 
 ### Class: `as.models.Profile > as.models.Object`
 
@@ -1196,15 +1366,20 @@ from `as.models.Object`.
 
 #### Property: `as.models.Relationship.prototype.subject`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#subject` property. The value will either be `undefined` or an `as.models.Base` object.
+Returns the value of the `https://www.w3.org/ns/activitystreams#subject`
+property. The value will either be `undefined` or an `as.models.Base` object.
 
 #### Property: `as.models.Relationship.prototype.relationship`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#relationship` property. The value will either be `undefined` or an Iterable  of `as.models.Base` objects.
+Returns the value of the `https://www.w3.org/ns/activitystreams#relationship`
+property. The value will either be `undefined` or an Iterable  of
+`as.models.Base` objects.
 
 #### Property: `as.models.Relationship.prototype.object`
 
-Returns the value of the `https://www.w3.org/ns/activitystreams#object` property. The value will either be `undefined` or an Iterable  of `as.models.Base` objects.
+Returns the value of the `https://www.w3.org/ns/activitystreams#object`
+property. The value will either be `undefined` or an Iterable  of
+`as.models.Base` objects.
 
 ### Class: `as.models.Relationship.Builder > as.models.Object.Builder`
 

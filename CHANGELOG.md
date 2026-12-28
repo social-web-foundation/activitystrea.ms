@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Replace StandardJS with ESLint and neostandard for JavaScript.
+  `npm run lint` now also checks Markdown with markdownlint-cli2 locally
+  and in CI.
+
 ## [4.1.3] - 2026-12-14
 
 ### Changed
@@ -80,13 +86,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Object.prototype.toString`-tagged as a Date); moment objects are now
   rejected with a `must be a date` error, and invalid dates throw at set
   time instead of being silently stored.
-- Duration-valued properties (`duration`) returns a plain, frozen object with the same
-  properties as [Temporal.Duration](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Duration). This might become
-  a Temporal.Duration in a future version.
+- Duration-valued properties (`duration`) returns a plain, frozen object with
+  the same properties as
+  [Temporal.Duration](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Duration).
+  This might become a Temporal.Duration in a future version.
 - Upgraded eslint infrastructure.
 - Update "engines" to LTS 22 so we can use ESM modules.
 - replace rfc5646 with bcp-47-match.
-- Replace heavyweight `reasoner` module and dependencies with table-driven `vocab` module.
+- Replace heavyweight `reasoner` module and dependencies with table-driven
+  `vocab` module.
 - Convert to an ESM module.
 
 ### Removed
